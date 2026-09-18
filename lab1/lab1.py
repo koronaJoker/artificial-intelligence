@@ -1,6 +1,5 @@
 import re
 
-
 def finite_automation(word):
     state = "q0"
 

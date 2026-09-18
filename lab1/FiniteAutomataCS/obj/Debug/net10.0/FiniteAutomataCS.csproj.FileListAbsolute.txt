@@ -1,0 +1,15 @@
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\FiniteAutomataCS.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\FiniteAutomataCS.AssemblyInfoInputs.cache
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\FiniteAutomataCS.AssemblyInfo.cs
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\FiniteAutomataCS.csproj.CoreCompileInputs.cache
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\FiniteAutomataCS.sourcelink.json
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\bin\Debug\net10.0\FiniteAutomataCS.exe
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\bin\Debug\net10.0\FiniteAutomataCS.deps.json
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\bin\Debug\net10.0\FiniteAutomataCS.runtimeconfig.json
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\bin\Debug\net10.0\FiniteAutomataCS.dll
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\bin\Debug\net10.0\FiniteAutomataCS.pdb
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\FiniteAutomataCS.dll
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\refint\FiniteAutomataCS.dll
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\FiniteAutomataCS.pdb
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\FiniteAutomataCS.genruntimeconfig.cache
+C:\Users\Asus\Desktop\artificial-intelligence\lab1\FiniteAutomataCS\obj\Debug\net10.0\ref\FiniteAutomataCS.dll
