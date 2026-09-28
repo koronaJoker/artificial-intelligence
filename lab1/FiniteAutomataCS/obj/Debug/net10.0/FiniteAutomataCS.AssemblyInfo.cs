@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("FiniteAutomataCS")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+1ff07593b91ea0ae42e49665cddff66491be1025")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+61dde0f662d5e01d1441823ced37b41f6dab9667")]
 [assembly: System.Reflection.AssemblyProductAttribute("FiniteAutomataCS")]
 [assembly: System.Reflection.AssemblyTitleAttribute("FiniteAutomataCS")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
