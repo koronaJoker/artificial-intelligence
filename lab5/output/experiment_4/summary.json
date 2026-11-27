@@ -1,0 +1,38 @@
+{
+  "variant": 7,
+  "variant_title": "Гауссова функция",
+  "formula": "e^{-(x-0.5)^2}",
+  "config": {
+    "population_size": 4,
+    "chromosome_length": 4,
+    "crossover_probability": 0.0,
+    "mutation_probability": 0.05,
+    "generations": 30,
+    "tournament_size": 2,
+    "elitism": 1,
+    "seed": 233
+  },
+  "best": {
+    "chromosome": "1000",
+    "decimal": 8,
+    "x": 0.5333333333333333,
+    "fitness": 0.9988895059442793,
+    "generation": 8
+  },
+  "final_stats": {
+    "min": 0.9988895059442793,
+    "mean": 0.9988895059442793,
+    "max": 0.9988895059442793,
+    "std": 0.0,
+    "unique": 1
+  },
+  "first_hit_generation": 8,
+  "analysis": {
+    "discrete_best_chromosome": "0111",
+    "discrete_best_decimal": 7,
+    "discrete_best_x": 0.4666666666666667,
+    "discrete_best_fitness": 0.9988895059442793,
+    "continuous_best_x": 0.5,
+    "continuous_best_fitness": 1.0
+  }
+}

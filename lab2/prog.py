@@ -9,7 +9,7 @@ class Node:
 
 def create_tree(depth, width=2):
     if depth == 0:
-        return Node(random.randint(1,1))
+        return Node(random.randint(-100,100))
 
     node = Node()
 

@@ -1,0 +1,186 @@
+{
+  "start": [
+    5,
+    1,
+    6,
+    4,
+    0,
+    3,
+    7,
+    8,
+    2
+  ],
+  "goal": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    0
+  ],
+  "start_pretty": "5 1 6\n4 . 3\n7 8 2",
+  "goal_pretty": "1 2 3\n4 5 6\n7 8 .",
+  "optimal_cost": 16,
+  "repeats": 3,
+  "results": [
+    {
+      "algorithm": "BFS",
+      "found": true,
+      "cost": 16,
+      "expanded": 9027,
+      "generated": 25018,
+      "frontier_peak": 5396,
+      "visited": 14423,
+      "time_ms": 10.777699993923306,
+      "guarantees_optimal": true,
+      "meeting": null,
+      "actions": "RDLLUURDRULDLDRR",
+      "extra": {}
+    },
+    {
+      "algorithm": "DFS",
+      "found": true,
+      "cost": 100,
+      "expanded": 35877,
+      "generated": 60539,
+      "frontier_peak": 84,
+      "visited": 35950,
+      "time_ms": 28.426499979104847,
+      "guarantees_optimal": false,
+      "meeting": null,
+      "actions": "ULDDRUULDDRUULDDRUULDDRUULDRULDDRUULDDRUURDDLUULDDRUULDDRUULDDRUULDDRURULDDRUULLDDRRUULDDLUURDRULDDR",
+      "extra": {
+        "max_depth": 100,
+        "depth_limit_reached": false
+      }
+    },
+    {
+      "algorithm": "Greedy",
+      "found": true,
+      "cost": 32,
+      "expanded": 363,
+      "generated": 995,
+      "frontier_peak": 243,
+      "visited": 605,
+      "time_ms": 1.0640000109560788,
+      "guarantees_optimal": false,
+      "meeting": null,
+      "actions": "LURRDDLUURDLDRUULLDRRDLLUURDLDRR",
+      "extra": {
+        "heuristic": "manhattan"
+      }
+    },
+    {
+      "algorithm": "A* (manhattan)",
+      "found": true,
+      "cost": 16,
+      "expanded": 174,
+      "generated": 467,
+      "frontier_peak": 114,
+      "visited": 287,
+      "time_ms": 0.5123000009916723,
+      "guarantees_optimal": true,
+      "meeting": null,
+      "actions": "RDLLUURDRULDLDRR",
+      "extra": {
+        "heuristic": "manhattan"
+      }
+    },
+    {
+      "algorithm": "A* (misplaced)",
+      "found": true,
+      "cost": 16,
+      "expanded": 756,
+      "generated": 2070,
+      "frontier_peak": 495,
+      "visited": 1250,
+      "time_ms": 1.9122000085189939,
+      "guarantees_optimal": true,
+      "meeting": null,
+      "actions": "RDLLUURDRULDLDRR",
+      "extra": {
+        "heuristic": "misplaced"
+      }
+    },
+    {
+      "algorithm": "A* (linear_conflict)",
+      "found": true,
+      "cost": 16,
+      "expanded": 111,
+      "generated": 302,
+      "frontier_peak": 78,
+      "visited": 188,
+      "time_ms": 0.9237000485882163,
+      "guarantees_optimal": true,
+      "meeting": null,
+      "actions": "RDLLUURDRULDLDRR",
+      "extra": {
+        "heuristic": "linear_conflict"
+      }
+    },
+    {
+      "algorithm": "Обратный BFS",
+      "found": true,
+      "cost": 16,
+      "expanded": 7118,
+      "generated": 19749,
+      "frontier_peak": 4363,
+      "visited": 11482,
+      "time_ms": 8.8168999645859,
+      "guarantees_optimal": true,
+      "meeting": null,
+      "actions": "RDLLUURDRULDLDRR",
+      "extra": {
+        "reverse_path_cost": 16
+      }
+    },
+    {
+      "algorithm": "Двунаправленный BFS",
+      "found": true,
+      "cost": 16,
+      "expanded": 353,
+      "generated": 982,
+      "frontier_peak": 252,
+      "visited": 604,
+      "time_ms": 0.3980000037699938,
+      "guarantees_optimal": true,
+      "meeting": [
+        1,
+        3,
+        6,
+        5,
+        0,
+        2,
+        4,
+        7,
+        8
+      ],
+      "actions": "RDLLUURDRULDLDRR",
+      "extra": {
+        "forward_depth": 8,
+        "backward_depth": 8
+      }
+    },
+    {
+      "algorithm": "Гибридный A*",
+      "found": true,
+      "cost": 16,
+      "expanded": 171,
+      "generated": 460,
+      "frontier_peak": 113,
+      "visited": 283,
+      "time_ms": 0.6840000278316438,
+      "guarantees_optimal": true,
+      "meeting": null,
+      "actions": "RDLLUURDRULDLDRR",
+      "extra": {
+        "heuristic": "точная таблица + манхэттен",
+        "reverse_depth": 8,
+        "table_size": 268
+      }
+    }
+  ]
+}

@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Оценка загруженности компьютерной сети</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="page">
+    <header class="top">
+      <div>
+        <h1>Оценка загруженности компьютерной сети</h1>
+        <p class="sub">Нечёткая модель Мамдани · 3 входа · 17 правил · дефаззификация центроидом</p>
+      </div>
+      <span class="badge">Mamdani</span>
+    </header>
+
+    <main class="grid">
+      <section class="card">
+        <h2>Входные параметры</h2>
+        <div id="controls"></div>
+        <div class="actions">
+          <button id="calc" class="btn primary" type="button">Рассчитать</button>
+          <button id="reset" class="btn ghost" type="button">Сбросить</button>
+        </div>
+        <div id="form-error" class="form-error" hidden></div>
+      </section>
+
+      <section class="card result">
+        <h2>Результат оценки</h2>
+        <div class="result-top">
+          <div>
+            <div id="state-label" class="state-label muted">—</div>
+            <div class="state-value">
+              <span id="state-value">—</span><span class="of">/ 100</span>
+            </div>
+          </div>
+          <div id="state-chip" class="chip">ожидание расчёта</div>
+        </div>
+        <div class="bar"><div id="state-bar" class="bar-fill"></div></div>
+        <p id="interpretation" class="interpretation">
+          Задайте параметры и нажмите «Рассчитать» — результат пересчитывается
+          без перезагрузки страницы.
+        </p>
+        <div class="recs">
+          <h3>Рекомендации</h3>
+          <ul id="recommendations"><li class="muted">—</li></ul>
+        </div>
+      </section>
+    </main>
+
+    <section class="card">
+      <h2>Функции принадлежности</h2>
+      <div class="charts" id="charts"></div>
+    </section>
+
+    <section class="card" id="analysis-card">
+      <h2>Дополнительный анализ</h2>
+      <div class="analysis-grid">
+        <div class="analysis-block">
+          <div class="block-head">
+            <h3>Поверхность «загрузка × задержка»</h3>
+            <span class="hint">доля ошибок: <b id="surface-errors">—</b></span>
+          </div>
+          <canvas id="cv-surface" class="surface"></canvas>
+          <div class="heat-legend">
+            <span id="surface-min">—</span>
+            <div class="heat-scale"></div>
+            <span id="surface-max">—</span>
+          </div>
+          <p class="hint">
+            Цвет ячейки — оценка состояния на этом срезе (слева лучше, справа
+            хуже). Белая точка — текущие значения загрузки и задержки.
+          </p>
+        </div>
+
+        <div class="analysis-block">
+          <div class="block-head">
+            <h3>Сценарный анализ</h3>
+            <button id="run-scenario" class="btn small" type="button">
+              Выполнить 1000 прогонов
+            </button>
+          </div>
+          <div id="scenario-body" class="scenario-body">
+            <p class="muted">
+              Случайные значения входов в допустимых диапазонах показывают,
+              как часто сеть попадает в каждое состояние и как распределена
+              численная оценка.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ход нечёткого вывода</h2>
+      <div class="trace-grid">
+        <div>
+          <h3>1. Фаззификация</h3>
+          <div id="fuzz-table"><p class="muted">Нет данных.</p></div>
+        </div>
+        <div>
+          <h3>2–4. Правила, агрегация, центроид</h3>
+          <div id="rules-table"><p class="muted">Нет данных.</p></div>
+          <div id="aggregation"></div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

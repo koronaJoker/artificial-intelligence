@@ -1,0 +1,9 @@
+{
+  "name": "fish-school-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Boids и избегание препятствий на Canvas",
+  "scripts": { "start": "node server.js", "test": "node tests/simulation.test.js" },
+  "engines": { "node": ">=18" }
+}

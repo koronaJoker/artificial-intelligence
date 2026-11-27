@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f3f5ef">
+  <meta name="description" content="Симуляция косяка рыб: Boids и избегание препятствий на JavaScript Canvas.">
+  <title>Косяк · Лаборатория поведения</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="./" aria-label="Косяк — главная"><span class="brand-icon">≈</span> косяк<span class="brand-dot">.</span></a>
+    <span class="topbar-caption">ЛАБОРАТОРИЯ ПОВЕДЕНИЯ</span>
+    <span class="lab-tag">Лабораторная № 3 <span>↗</span></span>
+  </header>
+  <main>
+    <section class="intro">
+      <div><div class="eyebrow"><span></span> ВАРИАНТ 02 / BOIDS + OBSTACLE AVOIDANCE</div><h1>Движение. Взаимодействие.<br><em>Адаптация.</em></h1><p>Как простые правила превращают отдельных рыб в косяк.<br class="desktop-break"> Меняйте среду и наблюдайте за коллективным поведением.</p></div>
+      <div class="intro-note"><span class="note-number">03 + 01</span><span>три правила стаи<br>и одно — для препятствий</span></div>
+    </section>
+    <div class="workspace">
+      <section class="simulation-card" aria-label="Симуляция косяка рыб">
+        <div class="canvas-toolbar"><div class="live-label"><span id="status-dot"></span><span id="status-text">Симуляция запущена</span></div><span class="world-label">СРЕДА / 2D</span><div class="transport"><button id="pause" title="Пауза (Пробел)" aria-label="Приостановить симуляцию">Ⅱ</button><button id="step" title="Один шаг на паузе" aria-label="Выполнить один шаг" disabled>▹</button><button id="reset" title="Начать заново" aria-label="Перезапустить симуляцию">↺</button></div></div>
+        <div class="canvas-wrap"><canvas id="myCanvas" width="1100" height="700" tabindex="0" aria-label="Подводная среда. Нажмите, чтобы добавить камень; Shift и нажатие удаляют камень."></canvas><div class="canvas-coordinate">СЕКТОР 02 <span>·</span> ГЛУБИНА 12 М</div><div class="canvas-legend"><span><i class="fish-key"></i> Рыбы</span><span><i class="rock-key"></i> Препятствия</span></div></div>
+        <div class="canvas-footer"><span><span class="cursor-icon">↖</span> Нажмите на воду, чтобы добавить камень</span><span>Shift + нажатие — удалить</span></div>
+        <div class="stats"><div><span class="stat-label">АГЕНТЫ</span><strong id="stat-fish">120 <small>рыб</small></strong></div><div><span class="stat-label">ПРЕПЯТСТВИЯ</span><strong id="stat-obstacles">7 <small>камней</small></strong></div><div><span class="stat-label">СРЕДНЯЯ СКОРОСТЬ</span><strong id="stat-speed">— <small>px/s</small></strong></div><div><span class="stat-label">ПЕРЕСЕЧЕНИЯ</span><strong class="safe-stat" id="stat-overlaps">0 <small>с препятствиями</small></strong></div></div>
+      </section>
+      <aside class="settings" aria-label="Параметры эксперимента">
+        <div class="settings-title"><h2>Параметры среды</h2><span>↗</span></div>
+        <label class="field-label" for="scenario">СЦЕНАРИЙ</label><div class="select-wrap"><select id="scenario"><option value="reef">Коралловый риф</option><option value="passage">Узкий проход</option><option value="dense">Каменный лабиринт</option><option value="open">Открытая вода</option></select></div>
+        <div class="section-label"><span>01</span> Популяция и восприятие</div>
+        <label class="slider-label" for="fishCount">Количество рыб <output id="fishCount-value">120</output></label><input id="fishCount" type="range" min="10" max="300" step="10" value="120">
+        <label class="slider-label" for="neighborRadius">Радиус взаимодействия <output id="neighborRadius-value">80 px</output></label><input id="neighborRadius" type="range" min="25" max="180" step="5" value="80">
+        <label class="slider-label" for="obstacleDetection">Радиус обнаружения камней <output id="obstacleDetection-value">110 px</output></label><input id="obstacleDetection" type="range" min="40" max="200" step="5" value="110">
+        <div class="section-label"><span>02</span> Правила Boids</div>
+        <label class="slider-label" for="cohesion">Центрирование <output id="cohesion-value">0.8</output></label><input id="cohesion" type="range" min="0" max="3" step="0.1" value="0.8">
+        <label class="slider-label" for="alignment">Выравнивание <output id="alignment-value">1.0</output></label><input id="alignment" type="range" min="0" max="3" step="0.1" value="1">
+        <label class="slider-label" for="separation">Разделение <output id="separation-value">1.5</output></label><input id="separation" type="range" min="0" max="3" step="0.1" value="1.5">
+        <label class="slider-label accent-label" for="avoidance">Избегание препятствий <output id="avoidance-value">2.5</output></label><input id="avoidance" class="accent-slider" type="range" min="0" max="5" step="0.1" value="2.5">
+        <div class="section-label"><span>03</span> Препятствия</div>
+        <label class="slider-label" for="obstacleCount">Количество <output id="obstacleCount-value">7</output></label><input id="obstacleCount" type="range" min="0" max="24" step="1" value="7">
+        <label class="slider-label" for="obstacleSize">Размер камней <output id="obstacleSize-value">36 px</output></label><input id="obstacleSize" type="range" min="15" max="65" step="1" value="36">
+        <div class="view-options"><label><input type="checkbox" id="trails" checked><span>Траектории</span></label><label><input type="checkbox" id="debug"><span>Радиусы и векторы</span></label></div>
+        <button id="shuffle" class="primary-button">Новая расстановка <span>↻</span></button><p class="settings-hint" id="notice" role="status">Изменения применяются сразу.</p>
+      </aside>
+    </div>
+    <section class="rules" aria-label="Как работает алгоритм"><div class="rules-heading"><span class="eyebrow">ПРОСТЫЕ ПРАВИЛА → СЛОЖНОЕ ПОВЕДЕНИЕ</span><h2>Анатомия косяка</h2><p>Каждая рыба принимает решение<br>на основе своего окружения.</p></div><article><span class="rule-icon">⊙</span><span class="rule-number">01 / COHESION</span><h3>Держаться вместе</h3><p>Движение к центру ближайших соседей помогает косяку собираться.</p></article><article><span class="rule-icon">⇉</span><span class="rule-number">02 / ALIGNMENT</span><h3>Следовать потоку</h3><p>Рыба согласует направление и скорость с теми, кто находится рядом.</p></article><article><span class="rule-icon">↔</span><span class="rule-number">03 / SEPARATION</span><h3>Сохранять дистанцию</h3><p>Отталкивание от близких соседей оставляет пространство для движения.</p></article><article class="avoidance-rule"><span class="rule-icon">⤴</span><span class="rule-number">04 / AVOIDANCE</span><h3>Обходить препятствия</h3><p>Рыба смотрит вперёд и меняет курс при приближении к камню.</p></article></section>
+    <footer class="page-footer"><span>КОЛЛЕКТИВНОЕ ПОВЕДЕНИЕ / ИСКУССТВЕННЫЙ ИНТЕЛЛЕКТ</span><span>JavaScript + Canvas <span class="footer-dot">●</span> 2026</span></footer>
+  </main>
+  <script type="module" src="index.js"></script>
+</body>
+</html>
